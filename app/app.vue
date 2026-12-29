@@ -83,7 +83,6 @@ onBeforeUnmount(() => clouds?.destroy())
         />
 
         <h1 id="hero-title">QazaqScript</h1>
-        <p class="subtitle">Қазақша ойла, кодпен жаса</p>
         <p class="description">
           Қазақша кілтсөздер мен таныс синтаксисті біріктіретін жаңа бағдарламалау тілі, QazaqScript
           статикалық типтеуді, өз орындау ортасын және қазақтілді кітапханалар экожүйесін
@@ -156,12 +155,33 @@ onBeforeUnmount(() => clouds?.destroy())
 
 .hero-content {
   position: relative;
+  isolation: isolate;
   display: flex;
   width: min(100%, 740px);
   flex-direction: column;
   align-items: center;
   text-align: center;
   animation: hero-enter 650ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+
+  &::before {
+    position: absolute;
+    z-index: -1;
+    top: 48%;
+    left: 50%;
+    width: min(780px, 100vw);
+    aspect-ratio: 1.3;
+    border-radius: 50%;
+    background: radial-gradient(
+      ellipse,
+      rgb(167 229 251 / 13%) 0%,
+      rgb(33 46 94 / 30%) 36%,
+      transparent 72%
+    );
+    content: '';
+    filter: blur(20px);
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+  }
 }
 
 .hero-logo {
@@ -170,9 +190,9 @@ onBeforeUnmount(() => clouds?.destroy())
   display: block;
   width: min(450px, 66vw);
   height: auto;
-  margin-bottom: 75px;
+  margin-bottom: 30px;
   object-fit: contain;
-  filter: drop-shadow(0 8px 18px rgb(1 4 21 / 45%));
+  filter: drop-shadow(0 0 24px rgb(167 229 251 / 18%)) drop-shadow(0 8px 18px rgb(1 4 21 / 35%));
   animation: logo-arrive 700ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
 }
 
@@ -189,9 +209,11 @@ h1 {
   font-weight: 400;
   letter-spacing: 0;
   line-height: 1.02;
-  -webkit-text-stroke: 13px $deep;
+  -webkit-text-stroke: 13px $indigo;
   paint-order: stroke fill;
-  text-shadow: 0 5px 34px rgb(1 4 21 / 42%);
+  text-shadow:
+    0 5px 30px rgb(1 4 21 / 35%),
+    0 0 24px rgb(167 229 251 / 15%);
   transform: translate(-50%, -50%);
 }
 
@@ -206,8 +228,8 @@ h1 {
   font-weight: 620;
   letter-spacing: -0.025em;
   text-shadow:
-    0 4px 18px rgb(167 229 251 / 48%),
-    0 0 42px rgb(167 229 251 / 25%);
+    0 4px 18px rgb(167 229 251 / 35%),
+    0 0 42px rgb(167 229 251 / 18%);
 
   &::before,
   &::after {
@@ -216,7 +238,7 @@ h1 {
     flex: none;
     border: 1px solid $sky;
     border-radius: 2px;
-    box-shadow: 0 0 12px rgb(167 229 251 / 45%);
+    box-shadow: 0 0 12px rgb(167 229 251 / 32%);
     content: '';
     transform: rotate(45deg);
   }
