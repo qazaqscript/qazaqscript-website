@@ -1,75 +1,59 @@
-# Nuxt Minimal Starter
+# Сайт QazaqScript
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+Одностраничный сайт проекта на Vue 3 и Nuxt 4. Nuxt генерирует статический сайт для публикации без серверного рендеринга на хостинге.
 
-## Setup
+## Запуск
 
-Make sure to install dependencies:
+Установить зависимости:
 
 ```bash
-# npm
 npm install
-
-# pnpm
-pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
 ```
 
-## Development Server
-
-Start the development server on `http://localhost:3000`:
+Запустить режим разработки на `http://localhost:3000`:
 
 ```bash
-# npm
 npm run dev
-
-# pnpm
-pnpm dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
 ```
 
-## Production
+## Команды
 
-Build the application for production:
+| Команда | Назначение |
+| --- | --- |
+| `npm run dev` | Запуск Nuxt в режиме разработки |
+| `npm run build` | Production-сборка Nuxt |
+| `npm run generate` | Генерация статического сайта в `.output/public` |
+| `npm run preview` | Локальный просмотр production-сборки |
+| `npm run format` | Форматирование файлов Prettier |
+| `npm run format:check` | Проверка форматирования Prettier |
 
-```bash
-# npm
-npm run build
+Для статической публикации собери сайт командой `npm run generate` и опубликуй содержимое `.output/public`.
 
-# pnpm
-pnpm build
+## Структура
 
-# yarn
-yarn build
-
-# bun
-bun run build
+```text
+app/
+├── app.vue                         # Главная страница и hero-блок
+├── assets/scss/
+│   ├── _tokens.scss                # Цветовые токены
+│   └── main.scss                   # Глобальные стили и сброс
+└── components/
+    ├── IconLink.vue                # Переиспользуемая ссылка с иконкой
+    ├── PlatformSelectButton.vue    # Кнопка загрузки и выбор платформы
+    └── SiteHeader.vue              # Шапка и навигация
+public/
+├── fonts/                          # Фирменный шрифт заголовка
+└── images/                         # Логотип проекта
 ```
 
-Locally preview production build:
+## Шрифты, иконки и фон
 
-```bash
-# npm
-npm run preview
+- Manrope подключён локально через `@fontsource-variable/manrope`, базовый размер текста — 16 px
+- Для названия QazaqScript используется `public/fonts/nauryz-red-keds.ttf`
+- Иконки подключаются из `@tabler/icons-vue`
+- Оригинальный эффект Vanta CLOUDS загружается при открытии страницы с CDN; скорость — `0.45`
+- Для снижения нагрузки на GPU ограничено разрешение фонового рендера; при недоступности CDN остаётся градиентный фон
 
-# pnpm
-pnpm preview
+## Текущее состояние
 
-# yarn
-yarn preview
-
-# bun
-bun run preview
-```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+Выбор Windows, macOS или Linux работает. Кнопки загрузки и документации пока остаются заглушками без перехода или скачивания, пока не подготовлены соответствующие материалы.
