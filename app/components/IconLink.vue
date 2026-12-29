@@ -34,6 +34,7 @@ defineProps<{
   padding: 0 10px;
   border: 1px solid transparent;
   border-radius: 8px;
+  border-color: rgb(252 251 252 / 42%);
   color: #fcfbfc;
   text-decoration: none;
   transition:

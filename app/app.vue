@@ -165,6 +165,8 @@ onBeforeUnmount(() => clouds?.destroy())
 }
 
 .hero-logo {
+  position: relative;
+  z-index: 3;
   display: block;
   width: min(450px, 66vw);
   height: auto;
@@ -177,7 +179,7 @@ onBeforeUnmount(() => clouds?.destroy())
 h1 {
   position: absolute;
   z-index: 2;
-  top: calc(min(450px, 66vw) - 0.45em);
+  top: calc(min(450px, 66vw) + 0.5em - 28px);
   left: 50%;
   width: max-content;
   margin: 0;
@@ -224,7 +226,7 @@ h1 {
 
 .docs-button {
   display: inline-flex;
-  min-height: 52px;
+  min-height: 54px;
   align-items: center;
   justify-content: center;
   gap: 10px;
@@ -305,7 +307,7 @@ h1 {
 
   h1 {
     font-size: clamp(48px, 7vw, 66px);
-    top: calc(min(260px, 38svh, 66vw) - 0.45em);
+    top: calc(min(260px, 38svh, 66vw) + 0.5em - 28px);
   }
 
   .subtitle {
@@ -324,7 +326,7 @@ h1 {
 
   .download-control,
   .docs-button {
-    min-height: 46px;
+    min-height: 54px;
   }
 
   .availability {
@@ -344,7 +346,7 @@ h1 {
 
   h1 {
     font-size: clamp(48px, 13vw, 68px);
-    top: calc(min(450px, 66vw) - 0.45em);
+    top: calc(min(450px, 66vw) + 0.5em - 28px);
   }
 
   .description {
@@ -363,7 +365,7 @@ h1 {
   }
 
   .docs-button {
-    min-height: 46px;
+    min-height: 54px;
   }
 }
 
