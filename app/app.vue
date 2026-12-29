@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ArrowUpRight, BookOpen } from '@lucide/vue'
+import { IconArrowUpRight, IconBook } from '@tabler/icons-vue'
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 
 type VantaEffect = {
@@ -50,13 +50,13 @@ onMounted(async () => {
       sunColor: 0x52739a,
       sunGlareColor: 0xa7e5fb,
       sunlightColor: 0x7296bb,
-      speed: 0.3,
-      scale: 3,
-      scaleMobile: 4,
+      speed: 0.45,
+      scale: 4,
+      scaleMobile: 5,
     })
 
     // Keep the decorative background at a lower render resolution to reduce GPU work.
-    clouds.renderer?.setPixelRatio(window.innerWidth < 720 ? 0.75 : 1)
+    clouds.renderer?.setPixelRatio(window.innerWidth < 720 ? 0.55 : 0.75)
     clouds.resize?.()
   } catch {
     // Keep the dark gradient background if the external Vanta scripts are unavailable.
@@ -93,9 +93,9 @@ onBeforeUnmount(() => clouds?.destroy())
         <div class="actions">
           <PlatformSelectButton v-model="platform" />
           <button class="docs-button" type="button">
-            <BookOpen :size="17" :stroke-width="1.8" aria-hidden="true" />
+            <IconBook :size="17" :stroke="1.8" aria-hidden="true" />
             Құжаттаманы оқу
-            <ArrowUpRight :size="16" :stroke-width="1.8" aria-hidden="true" />
+            <IconArrowUpRight :size="16" :stroke="1.8" aria-hidden="true" />
           </button>
         </div>
 
@@ -179,12 +179,12 @@ onBeforeUnmount(() => clouds?.destroy())
 h1 {
   position: absolute;
   z-index: 2;
-  top: calc(min(450px, 66vw) + 0.5em - 28px);
+  top: calc(min(450px, 66vw) + 0.5em - 38px);
   left: 50%;
   width: max-content;
   margin: 0;
   color: $paper;
-  font-family: 'Nauryz Red Keds', 'Google Sans Variable', sans-serif;
+  font-family: 'Nauryz Red Keds', 'Manrope Variable', sans-serif;
   font-size: clamp(58px, 8.5vw, 90px);
   font-weight: 400;
   letter-spacing: 0;
@@ -196,6 +196,10 @@ h1 {
 }
 
 .subtitle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
   margin: 12px 0 0;
   color: $sky;
   font-size: clamp(18px, 2.4vw, 23px);
@@ -204,13 +208,31 @@ h1 {
   text-shadow:
     0 4px 18px rgb(167 229 251 / 48%),
     0 0 42px rgb(167 229 251 / 25%);
+
+  &::before,
+  &::after {
+    width: 8px;
+    height: 8px;
+    flex: none;
+    border: 1px solid $sky;
+    border-radius: 2px;
+    box-shadow: 0 0 12px rgb(167 229 251 / 45%);
+    content: '';
+    transform: rotate(45deg);
+  }
+
+  &::after {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+  }
 }
 
 .description {
   max-width: 570px;
   margin: 13px 0 0;
   color: rgb(252 251 252 / 88%);
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.75;
   text-wrap: pretty;
 }
@@ -307,11 +329,13 @@ h1 {
 
   h1 {
     font-size: clamp(48px, 7vw, 66px);
-    top: calc(min(260px, 38svh, 66vw) + 0.5em - 28px);
+    top: calc(min(260px, 38svh, 66vw) + 0.5em - 38px);
   }
 
   .subtitle {
     margin-top: 7px;
+    gap: 9px;
+    font-size: 17px;
   }
 
   .description {
@@ -346,12 +370,12 @@ h1 {
 
   h1 {
     font-size: clamp(48px, 13vw, 68px);
-    top: calc(min(450px, 66vw) + 0.5em - 28px);
+    top: calc(min(450px, 66vw) + 0.5em - 38px);
   }
 
   .description {
     max-width: 440px;
-    font-size: 13px;
+    font-size: 15px;
   }
 
   .actions {

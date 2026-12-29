@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { FolderGit2, Heart } from '@lucide/vue'
+import { IconBrandGithub, IconHeart } from '@tabler/icons-vue'
 </script>
 
 <template>
@@ -13,12 +13,16 @@ import { FolderGit2, Heart } from '@lucide/vue'
     </nav>
 
     <div class="header-actions">
-      <IconLink href="https://github.com/qazaqscript" label="GitHub-тағы жоба" :icon="FolderGit2" />
+      <IconLink
+        href="https://github.com/qazaqscript"
+        label="GitHub-тағы жоба"
+        :icon="IconBrandGithub"
+      />
       <IconLink
         href="https://github.com/sponsors/qazaqscript"
         label="Жобаны қолдау"
         text="Қолдау көрсету"
-        :icon="Heart"
+        :icon="IconHeart"
       />
     </div>
   </header>
@@ -42,7 +46,7 @@ import { FolderGit2, Heart } from '@lucide/vue'
 .brand {
   width: fit-content;
   color: $paper;
-  font-family: 'Nauryz Red Keds', 'Google Sans Variable', sans-serif;
+  font-family: 'Nauryz Red Keds', 'Manrope Variable', sans-serif;
   font-size: 23px;
   line-height: 1;
   text-decoration: none;

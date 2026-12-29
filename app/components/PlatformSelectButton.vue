@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Check, ChevronDown, Download } from '@lucide/vue'
+import { IconCheck, IconChevronDown, IconDownload } from '@tabler/icons-vue'
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 
 type PlatformOption = { value: string; label: string; detail: string }
@@ -66,7 +66,7 @@ onBeforeUnmount(() => {
   <div ref="root" class="platform-picker">
     <div class="download-control">
       <button class="download-button" type="button">
-        <Download :size="17" :stroke-width="1.9" aria-hidden="true" />
+        <IconDownload :size="17" :stroke="1.9" aria-hidden="true" />
         <span>Жүктеп алу</span>
       </button>
       <span class="divider" aria-hidden="true"></span>
@@ -79,11 +79,11 @@ onBeforeUnmount(() => {
         @click="menuOpen = !menuOpen"
       >
         <span>{{ selectedPlatform?.label ?? 'Платформа' }}</span>
-        <ChevronDown
+        <IconChevronDown
           class="chevron"
           :class="{ 'chevron--open': menuOpen }"
           :size="16"
-          :stroke-width="1.9"
+          :stroke="1.9"
           aria-hidden="true"
         />
       </button>
@@ -107,11 +107,11 @@ onBeforeUnmount(() => {
               <span class="menu-item-label">{{ option.label }}</span>
               <span class="menu-item-detail">{{ option.detail }}</span>
             </span>
-            <Check
+            <IconCheck
               v-if="selectedValue === option.value"
               class="selected-check"
               :size="16"
-              :stroke-width="2"
+              :stroke="2"
               aria-hidden="true"
             />
           </button>

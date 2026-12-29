@@ -18,7 +18,7 @@ defineProps<{
     target="_blank"
     rel="noreferrer"
   >
-    <component :is="icon" :size="17" :stroke-width="1.8" aria-hidden="true" />
+    <component :is="icon" :size="17" :stroke="1.8" aria-hidden="true" />
     <span v-if="text">{{ text }}</span>
   </a>
 </template>

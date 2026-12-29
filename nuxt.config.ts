@@ -2,7 +2,7 @@
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
-  css: ['@fontsource-variable/google-sans', '~/assets/scss/main.scss'],
+  css: ['@fontsource-variable/manrope', '~/assets/scss/main.scss'],
   app: {
     head: {
       htmlAttrs: { lang: 'kk' },
