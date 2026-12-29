@@ -155,6 +155,7 @@ onBeforeUnmount(() => clouds?.destroy())
 }
 
 .hero-content {
+  position: relative;
   display: flex;
   width: min(100%, 740px);
   flex-direction: column;
@@ -167,13 +168,18 @@ onBeforeUnmount(() => clouds?.destroy())
   display: block;
   width: min(450px, 66vw);
   height: auto;
-  margin-bottom: 8px;
+  margin-bottom: 75px;
   object-fit: contain;
   filter: drop-shadow(0 8px 18px rgb(1 4 21 / 45%));
   animation: logo-arrive 700ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
 }
 
 h1 {
+  position: absolute;
+  z-index: 2;
+  top: calc(min(450px, 66vw) - 0.45em);
+  left: 50%;
+  width: max-content;
   margin: 0;
   color: $paper;
   font-family: 'Nauryz Red Keds', 'Google Sans Variable', sans-serif;
@@ -181,20 +187,21 @@ h1 {
   font-weight: 400;
   letter-spacing: 0;
   line-height: 1.02;
-  -webkit-text-stroke: 10px $deep;
+  -webkit-text-stroke: 13px $deep;
   paint-order: stroke fill;
   text-shadow: 0 5px 34px rgb(1 4 21 / 42%);
+  transform: translate(-50%, -50%);
 }
 
 .subtitle {
   margin: 12px 0 0;
-  padding: 8px 13px;
-  border: 1px solid rgb(1 4 21 / 82%);
-  border-radius: 10px;
   color: $sky;
   font-size: clamp(18px, 2.4vw, 23px);
   font-weight: 620;
   letter-spacing: -0.025em;
+  text-shadow:
+    0 4px 18px rgb(167 229 251 / 48%),
+    0 0 42px rgb(167 229 251 / 25%);
 }
 
 .description {
@@ -232,16 +239,12 @@ h1 {
   transition:
     border-color 180ms ease,
     background 180ms ease,
-    box-shadow 180ms ease,
     transform 180ms ease;
 
   &:hover {
     transform: translateY(-2px);
     border-color: $sky;
     background: rgb(33 46 94 / 76%);
-    box-shadow:
-      0 10px 25px rgb(1 4 21 / 32%),
-      0 0 18px rgb(167 229 251 / 11%);
   }
 
   &:active {
@@ -297,11 +300,12 @@ h1 {
 
   .hero-logo {
     width: min(260px, 38svh, 66vw);
-    margin-bottom: 4px;
+    margin-bottom: 50px;
   }
 
   h1 {
     font-size: clamp(48px, 7vw, 66px);
+    top: calc(min(260px, 38svh, 66vw) - 0.45em);
   }
 
   .subtitle {
@@ -335,10 +339,12 @@ h1 {
 
   .hero-logo {
     width: min(450px, 66vw);
+    margin-bottom: 55px;
   }
 
   h1 {
     font-size: clamp(48px, 13vw, 68px);
+    top: calc(min(450px, 66vw) - 0.45em);
   }
 
   .description {
