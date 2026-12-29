@@ -41,8 +41,9 @@ onMounted(async () => {
       mouseControls: false,
       touchControls: false,
       gyroControls: false,
-      minHeight: 200,
-      minWidth: 200,
+      minHeight: 100,
+      minWidth: 100,
+      mouseEase: false,
       backgroundColor: 0x020312,
       skyColor: 0x2b4169,
       cloudColor: 0xb2c5dc,
@@ -50,13 +51,13 @@ onMounted(async () => {
       sunColor: 0x52739a,
       sunGlareColor: 0xa7e5fb,
       sunlightColor: 0x7296bb,
-      speed: 0.45,
-      scale: 4,
-      scaleMobile: 5,
+      speed: 0.5,
+      scale: 8,
+      scaleMobile: 7,
     })
 
     // Keep the decorative background at a lower render resolution to reduce GPU work.
-    clouds.renderer?.setPixelRatio(window.innerWidth < 720 ? 0.55 : 0.75)
+    clouds.renderer?.setPixelRatio(window.innerWidth < 720 ? 0.20 : 0.40)
     clouds.resize?.()
   } catch {
     // Keep the dark gradient background if the external Vanta scripts are unavailable.
@@ -92,9 +93,9 @@ onBeforeUnmount(() => clouds?.destroy())
         <div class="actions">
           <PlatformSelectButton v-model="platform" />
           <button class="docs-button" type="button">
-            <IconBook :size="17" :stroke="1.8" aria-hidden="true" />
+            <IconBook :size="17" :stroke="1.8" aria-hidden="true" color="#fcfbfc" />
             Құжаттаманы оқу
-            <IconArrowUpRight :size="16" :stroke="1.8" aria-hidden="true" />
+            <IconArrowUpRight :size="16" :stroke="1.8" aria-hidden="true" color="#fcfbfc" />
           </button>
         </div>
 
@@ -151,6 +152,7 @@ onBeforeUnmount(() => clouds?.destroy())
   flex: 1;
   place-items: center;
   padding: 40px 24px 20px;
+  bottom: 15px;
 }
 
 .hero-content {
@@ -217,39 +219,6 @@ h1 {
   transform: translate(-50%, -50%);
 }
 
-.subtitle {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  margin: 12px 0 0;
-  color: $sky;
-  font-size: clamp(18px, 2.4vw, 23px);
-  font-weight: 620;
-  letter-spacing: -0.025em;
-  text-shadow:
-    0 4px 18px rgb(167 229 251 / 35%),
-    0 0 42px rgb(167 229 251 / 18%);
-
-  &::before,
-  &::after {
-    width: 8px;
-    height: 8px;
-    flex: none;
-    border: 1px solid $sky;
-    border-radius: 2px;
-    box-shadow: 0 0 12px rgb(167 229 251 / 32%);
-    content: '';
-    transform: rotate(45deg);
-  }
-
-  &::after {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-  }
-}
-
 .description {
   max-width: 570px;
   margin: 13px 0 0;
@@ -277,7 +246,7 @@ h1 {
   padding: 0 17px;
   border: 1px solid rgb(252 251 252 / 42%);
   border-radius: 12px;
-  background: rgb(2 3 18 / 78%);
+  background: $deep;
   color: $paper;
   font-size: 13px;
   font-weight: 600;
@@ -288,8 +257,13 @@ h1 {
     transform 180ms ease;
 
   &:hover {
+    color: $deep;
     border-color: $sky;
-    background: #eaf8ff;
+    background: $paper;
+
+    svg {
+      stroke: $deep !important;
+    }
   }
 
   &:active {
@@ -305,8 +279,8 @@ h1 {
 .availability {
   margin: 15px 0 0;
   color: rgb(252 251 252 / 68%);
-  font-size: 11px;
-  letter-spacing: 0.015em;
+  font-size: 12px;
+  letter-spacing: 0.03em;
 }
 
 @keyframes hero-enter {
@@ -347,12 +321,6 @@ h1 {
     font-size: clamp(48px, 7vw, 66px);
     top: calc(min(260px, 38svh, 66vw) + 0.5em - 64px);
     left: calc(50% - 16px);
-  }
-
-  .subtitle {
-    margin-top: 7px;
-    gap: 9px;
-    font-size: 17px;
   }
 
   .description {

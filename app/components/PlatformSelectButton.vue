@@ -7,9 +7,11 @@ const menuOpen = ref(false)
 const root = ref<HTMLElement | null>(null)
 
 const platforms = [
-  { value: 'windows', label: 'Windows' },
-  { value: 'macos', label: 'macOS' },
-  { value: 'linux', label: 'Linux' },
+  { value: 'windows', label: 'Windows (x64)' },
+  { value: 'macos', label: 'macOS 10+' },
+  { value: 'deb-linux', label: 'Debian Linux' },
+  { value: 'arch-linux', label: 'Arch Linux' },
+  { value: 'rpm-linux', label: 'Fedora Linux' },
 ]
 
 const selectedPlatform = computed(
