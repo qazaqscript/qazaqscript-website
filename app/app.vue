@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ArrowUpRight } from '@lucide/vue'
+import { ArrowUpRight, BookOpen } from '@lucide/vue'
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 
 type VantaEffect = {
@@ -13,7 +13,7 @@ type VantaWindow = Window & {
   THREE?: unknown
 }
 
-const platform = ref('windows')
+const platform = ref('windows-x64')
 let clouds: VantaEffect | undefined
 
 function loadScript(src: string) {
@@ -44,12 +44,12 @@ onMounted(async () => {
       minHeight: 200,
       minWidth: 200,
       backgroundColor: 0x020312,
-      skyColor: 0x172444,
-      cloudColor: 0x5f7597,
-      cloudShadowColor: 0x010415,
-      sunColor: 0x212e5e,
-      sunGlareColor: 0x607da0,
-      sunlightColor: 0x283b67,
+      skyColor: 0x2b4169,
+      cloudColor: 0xb2c5dc,
+      cloudShadowColor: 0x172444,
+      sunColor: 0x52739a,
+      sunGlareColor: 0xa7e5fb,
+      sunlightColor: 0x7296bb,
       speed: 0.3,
       scale: 3,
       scaleMobile: 4,
@@ -83,22 +83,23 @@ onBeforeUnmount(() => clouds?.destroy())
         />
 
         <h1 id="hero-title">QazaqScript</h1>
-        <p class="subtitle">Қазақша ойла. Кодпен жаса.</p>
+        <p class="subtitle">Қазақша ойла, кодпен жаса</p>
         <p class="description">
-          Қазақша кілтсөздер мен таныс синтаксисті біріктіретін жаңа бағдарламалау тілі. QazaqScript
+          Қазақша кілтсөздер мен таныс синтаксисті біріктіретін жаңа бағдарламалау тілі, QazaqScript
           статикалық типтеуді, өз орындау ортасын және қазақтілді кітапханалар экожүйесін
-          қалыптастыруды көздейді.
+          қалыптастыруды көздейді
         </p>
 
         <div class="actions">
           <PlatformSelectButton v-model="platform" />
           <button class="docs-button" type="button">
+            <BookOpen :size="17" :stroke-width="1.8" aria-hidden="true" />
             Құжаттаманы оқу
             <ArrowUpRight :size="16" :stroke-width="1.8" aria-hidden="true" />
           </button>
         </div>
 
-        <p class="availability">Қазақша код жазудың жаңа кезеңі жақында басталады.</p>
+        <p class="availability">Қазақша код жазудың жаңа кезеңі осында басталады</p>
       </div>
     </section>
   </main>
@@ -135,11 +136,11 @@ onBeforeUnmount(() => clouds?.destroy())
   background:
     radial-gradient(
       ellipse at 50% 40%,
-      rgb(2 3 18 / 18%) 0%,
-      rgb(2 3 18 / 52%) 64%,
-      rgb(1 4 21 / 82%) 100%
+      rgb(2 3 18 / 8%) 0%,
+      rgb(2 3 18 / 39%) 64%,
+      rgb(1 4 21 / 72%) 100%
     ),
-    linear-gradient(180deg, rgb(1 4 21 / 70%) 0%, rgb(2 3 18 / 40%) 38%, rgb(1 4 21 / 78%) 100%);
+    linear-gradient(180deg, rgb(1 4 21 / 52%) 0%, rgb(2 3 18 / 19%) 38%, rgb(1 4 21 / 62%) 100%);
 }
 
 .hero {
@@ -184,7 +185,11 @@ h1 {
 }
 
 .subtitle {
-  margin: 14px 0 0;
+  margin: 12px 0 0;
+  padding: 8px 13px;
+  border: 1px solid rgb(1 4 21 / 82%);
+  border-radius: 10px;
+  background: rgb(1 4 21 / 76%);
   color: $sky;
   font-size: clamp(18px, 2.4vw, 23px);
   font-weight: 620;
@@ -299,7 +304,7 @@ h1 {
   }
 
   .subtitle {
-    margin-top: 8px;
+    margin-top: 7px;
   }
 
   .description {

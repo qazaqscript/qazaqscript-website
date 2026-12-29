@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Heart } from '@lucide/vue'
+import { GitBranch, Heart } from '@lucide/vue'
 </script>
 
 <template>
@@ -13,7 +13,7 @@ import { Heart } from '@lucide/vue'
     </nav>
 
     <div class="header-actions">
-      <IconLink href="https://github.com/qazaqscript" label="GitHub-тағы жоба" :icon="GithubIcon" />
+      <IconLink href="https://github.com/qazaqscript" label="GitHub-тағы жоба" :icon="GitBranch" />
       <IconLink
         href="https://github.com/sponsors/qazaqscript"
         label="Жобаны қолдау"

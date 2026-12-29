@@ -19,7 +19,7 @@ export default defineNuxtConfig({
       meta: [
         {
           name: 'description',
-          content: 'Қазақ тілінің нақышын заманауи бағдарламалаумен ұштастыратын жаңа тіл.',
+          content: 'Қазақ тілінің нақышын заманауи бағдарламалаумен ұштастыратын жаңа тіл',
         },
         { name: 'theme-color', content: '#020312' },
       ],
