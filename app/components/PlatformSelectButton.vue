@@ -209,7 +209,7 @@ onBeforeUnmount(() => {
 
 .platform-menu {
   position: absolute;
-  top: calc(100% + 9px);
+  bottom: calc(100% + 9px);
   right: 0;
   width: min(320px, calc(100vw - 40px));
   max-height: min(390px, 48svh);

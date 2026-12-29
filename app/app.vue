@@ -165,7 +165,7 @@ onBeforeUnmount(() => clouds?.destroy())
 
 .hero-logo {
   display: block;
-  width: min(400px, 62vw);
+  width: min(450px, 66vw);
   height: auto;
   margin-bottom: 8px;
   object-fit: contain;
@@ -181,6 +181,8 @@ h1 {
   font-weight: 400;
   letter-spacing: 0;
   line-height: 1.02;
+  -webkit-text-stroke: 10px $deep;
+  paint-order: stroke fill;
   text-shadow: 0 5px 34px rgb(1 4 21 / 42%);
 }
 
@@ -189,7 +191,6 @@ h1 {
   padding: 8px 13px;
   border: 1px solid rgb(1 4 21 / 82%);
   border-radius: 10px;
-  background: rgb(1 4 21 / 76%);
   color: $sky;
   font-size: clamp(18px, 2.4vw, 23px);
   font-weight: 620;
@@ -295,7 +296,7 @@ h1 {
   }
 
   .hero-logo {
-    width: min(260px, 38svh, 62vw);
+    width: min(260px, 38svh, 66vw);
     margin-bottom: 4px;
   }
 
@@ -333,7 +334,7 @@ h1 {
   }
 
   .hero-logo {
-    width: min(400px, 62vw);
+    width: min(450px, 66vw);
   }
 
   h1 {
