@@ -13,7 +13,7 @@ type VantaWindow = Window & {
   THREE?: unknown
 }
 
-const platform = ref('windows-x64')
+const platform = ref('windows')
 let clouds: VantaEffect | undefined
 
 function loadScript(src: string) {
@@ -151,7 +151,7 @@ onBeforeUnmount(() => clouds?.destroy())
   min-height: calc(100svh - 64px);
   flex: 1;
   place-items: center;
-  padding: 24px 24px 36px;
+  padding: 40px 24px 20px;
 }
 
 .hero-content {
@@ -179,8 +179,8 @@ onBeforeUnmount(() => clouds?.destroy())
 h1 {
   position: absolute;
   z-index: 2;
-  top: calc(min(450px, 66vw) + 0.5em - 38px);
-  left: 50%;
+  top: calc(min(450px, 66vw) + 0.5em - 64px);
+  left: calc(50% - 16px);
   width: max-content;
   margin: 0;
   color: $paper;
@@ -319,7 +319,7 @@ h1 {
 
 @media (max-height: 650px) {
   .hero {
-    padding-block: 12px 18px;
+    padding-block: 22px 10px;
   }
 
   .hero-logo {
@@ -329,7 +329,8 @@ h1 {
 
   h1 {
     font-size: clamp(48px, 7vw, 66px);
-    top: calc(min(260px, 38svh, 66vw) + 0.5em - 38px);
+    top: calc(min(260px, 38svh, 66vw) + 0.5em - 64px);
+    left: calc(50% - 16px);
   }
 
   .subtitle {
@@ -370,7 +371,8 @@ h1 {
 
   h1 {
     font-size: clamp(48px, 13vw, 68px);
-    top: calc(min(450px, 66vw) + 0.5em - 38px);
+    top: calc(min(450px, 66vw) + 0.5em - 64px);
+    left: calc(50% - 16px);
   }
 
   .description {

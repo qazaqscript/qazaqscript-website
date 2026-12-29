@@ -2,40 +2,18 @@
 import { IconCheck, IconChevronDown, IconDownload } from '@tabler/icons-vue'
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 
-type PlatformOption = { value: string; label: string; detail: string }
-type PlatformGroup = { label: string; options: PlatformOption[] }
-
-const selectedValue = defineModel<string>({ default: 'windows-x64' })
+const selectedValue = defineModel<string>({ default: 'windows' })
 const menuOpen = ref(false)
 const root = ref<HTMLElement | null>(null)
 
-const groups: PlatformGroup[] = [
-  {
-    label: 'Windows',
-    options: [{ value: 'windows-x64', label: 'Windows', detail: 'x64 · Windows 10 және 11' }],
-  },
-  {
-    label: 'macOS',
-    options: [
-      { value: 'macos-arm64', label: 'macOS Apple Silicon', detail: 'M1, M2, M3 және жаңалары' },
-      { value: 'macos-x64', label: 'macOS Intel', detail: 'Intel процессорлары' },
-    ],
-  },
-  {
-    label: 'Linux',
-    options: [
-      { value: 'ubuntu-debian', label: 'Ubuntu / Debian', detail: '.deb · x64 және ARM64' },
-      { value: 'fedora', label: 'Fedora / RHEL', detail: '.rpm · x64 және ARM64' },
-      { value: 'arch', label: 'Arch Linux', detail: '.pkg.tar.zst · x64' },
-      { value: 'alpine', label: 'Alpine Linux', detail: '.apk · musl · x64 және ARM64' },
-      { value: 'opensuse', label: 'openSUSE', detail: '.rpm · x64' },
-      { value: 'linux-gnu', label: 'Басқа Linux', detail: 'GNU · x64 және ARM64' },
-    ],
-  },
+const platforms = [
+  { value: 'windows', label: 'Windows' },
+  { value: 'macos', label: 'macOS' },
+  { value: 'linux', label: 'Linux' },
 ]
 
-const selectedPlatform = computed(() =>
-  groups.flatMap((group) => group.options).find((option) => option.value === selectedValue.value),
+const selectedPlatform = computed(
+  () => platforms.find((platform) => platform.value === selectedValue.value) ?? platforms[0],
 )
 
 function closeOnOutside(event: PointerEvent) {
@@ -66,24 +44,22 @@ onBeforeUnmount(() => {
   <div ref="root" class="platform-picker">
     <div class="download-control">
       <button class="download-button" type="button">
-        <IconDownload :size="17" :stroke="1.9" aria-hidden="true" />
-        <span>Жүктеп алу</span>
+        <IconDownload :size="18" :stroke="1.9" aria-hidden="true" />
+        <span>{{ selectedPlatform.label }} үшін жүктеп алу</span>
       </button>
-      <span class="divider" aria-hidden="true"></span>
       <button
         class="platform-toggle"
         type="button"
-        aria-label="Платформаны таңдау"
+        :aria-label="`${selectedPlatform.label} платформасын таңдау`"
         aria-haspopup="menu"
         :aria-expanded="menuOpen"
         @click="menuOpen = !menuOpen"
       >
-        <span>{{ selectedPlatform?.label ?? 'Платформа' }}</span>
         <IconChevronDown
           class="chevron"
           :class="{ 'chevron--open': menuOpen }"
-          :size="16"
-          :stroke="1.9"
+          :size="17"
+          :stroke="2"
           aria-hidden="true"
         />
       </button>
@@ -91,31 +67,25 @@ onBeforeUnmount(() => {
 
     <Transition name="menu">
       <div v-if="menuOpen" class="platform-menu" role="menu" aria-label="Платформаны таңдаңыз">
-        <section v-for="group in groups" :key="group.label" class="platform-group">
-          <h2 class="group-label">{{ group.label }}</h2>
-          <button
-            v-for="option in group.options"
-            :key="option.value"
-            class="menu-item"
-            :class="{ 'menu-item--selected': selectedValue === option.value }"
-            type="button"
-            role="menuitemradio"
-            :aria-checked="selectedValue === option.value"
-            @click="choosePlatform(option.value)"
-          >
-            <span class="menu-item-copy">
-              <span class="menu-item-label">{{ option.label }}</span>
-              <span class="menu-item-detail">{{ option.detail }}</span>
-            </span>
-            <IconCheck
-              v-if="selectedValue === option.value"
-              class="selected-check"
-              :size="16"
-              :stroke="2"
-              aria-hidden="true"
-            />
-          </button>
-        </section>
+        <button
+          v-for="platform in platforms"
+          :key="platform.value"
+          class="menu-item"
+          :class="{ 'menu-item--selected': selectedValue === platform.value }"
+          type="button"
+          role="menuitemradio"
+          :aria-checked="selectedValue === platform.value"
+          @click="choosePlatform(platform.value)"
+        >
+          <span>{{ platform.label }}</span>
+          <IconCheck
+            v-if="selectedValue === platform.value"
+            class="selected-check"
+            :size="17"
+            :stroke="2"
+            aria-hidden="true"
+          />
+        </button>
       </div>
     </Transition>
   </div>
@@ -177,11 +147,13 @@ onBeforeUnmount(() => {
   }
 }
 
+.download-button {
+  white-space: nowrap;
+}
+
 .platform-toggle {
-  min-width: 143px;
-  justify-content: space-between;
-  gap: 16px;
-  font-weight: 550;
+  width: 42px;
+  padding: 0;
 }
 
 .chevron {
@@ -193,20 +165,12 @@ onBeforeUnmount(() => {
   }
 }
 
-.divider {
-  width: 1px;
-  height: 25px;
-  background: rgb(2 3 18 / 20%);
-}
-
 .platform-menu {
   position: absolute;
-  bottom: calc(100% + 9px);
   right: 0;
-  width: min(320px, calc(100vw - 40px));
-  max-height: min(390px, 48svh);
-  padding: 8px;
-  overflow-y: auto;
+  bottom: calc(100% + 9px);
+  width: 190px;
+  padding: 6px;
   border: 1px solid rgb(167 229 251 / 28%);
   border-radius: 12px;
   background: #010415f5;
@@ -214,38 +178,22 @@ onBeforeUnmount(() => {
   backdrop-filter: blur(14px);
 }
 
-.platform-group + .platform-group {
-  margin-top: 5px;
-  padding-top: 7px;
-  border-top: 1px solid rgb(252 251 252 / 9%);
-}
-
-.group-label {
-  margin: 3px 8px 5px;
-  color: rgb(167 229 251 / 72%);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-}
-
 .menu-item {
   display: flex;
   width: 100%;
-  min-height: 48px;
+  min-height: 42px;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 7px 9px;
+  padding: 0 10px;
   border: 0;
   border-radius: 8px;
   background: transparent;
   color: $paper;
+  font-size: 13px;
   text-align: left;
   cursor: pointer;
-  transition:
-    background 160ms ease,
-    color 160ms ease;
+  transition: background 160ms ease;
 
   &:hover,
   &--selected {
@@ -257,23 +205,7 @@ onBeforeUnmount(() => {
   }
 }
 
-.menu-item-copy {
-  display: grid;
-  gap: 2px;
-}
-
-.menu-item-label {
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.menu-item-detail {
-  color: rgb(252 251 252 / 62%);
-  font-size: 10px;
-}
-
 .selected-check {
-  flex: none;
   color: $sky;
 }
 
@@ -286,29 +218,18 @@ onBeforeUnmount(() => {
 
 .menu-enter-from,
 .menu-leave-to {
-  transform: translateY(-4px);
+  transform: translateY(4px);
   opacity: 0;
 }
 
 @media (max-width: 560px) {
-  .download-control {
-    width: 100%;
-    justify-content: space-between;
-  }
-
   .platform-picker {
     width: 100%;
   }
 
-  .download-button {
-    padding-inline: 10px;
-  }
-
-  .platform-toggle {
-    min-width: 0;
-    flex: 1;
-    gap: 8px;
-    padding-inline: 8px;
+  .download-control {
+    width: 100%;
+    justify-content: space-between;
   }
 }
 </style>
