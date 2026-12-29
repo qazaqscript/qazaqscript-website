@@ -209,7 +209,7 @@ h1 {
   font-weight: 400;
   letter-spacing: 0;
   line-height: 1.02;
-  -webkit-text-stroke: 13px $indigo;
+  -webkit-text-stroke: 13px $deep;
   paint-order: stroke fill;
   text-shadow:
     0 5px 30px rgb(1 4 21 / 35%),
@@ -288,23 +288,17 @@ h1 {
     transform 180ms ease;
 
   &:hover {
-    transform: translateY(-2px);
     border-color: $sky;
-    background: rgb(33 46 94 / 76%);
+    background: #eaf8ff;
   }
 
   &:active {
     transform: translateY(1px) scale(0.97);
-    background: rgb(33 46 94 / 94%);
+    background: $sky;
   }
 
   svg {
-    color: $sky;
-    transition: transform 180ms ease;
-  }
-
-  &:hover svg {
-    transform: translate(2px, -2px);
+    color: $indigo;
   }
 }
 

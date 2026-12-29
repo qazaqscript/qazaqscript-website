@@ -107,10 +107,12 @@ onBeforeUnmount(() => {
   border: 1px solid rgb(167 229 251 / 78%);
   border-radius: 12px;
   background: $sky;
-  transition: transform 180ms ease;
+  transition:
+    background 180ms ease,
+    transform 180ms ease;
 
   &:hover {
-    transform: translateY(-2px);
+    background: #bcecfb;
   }
 
   &:active {

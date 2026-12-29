@@ -85,7 +85,6 @@ import { IconBrandGithub, IconHeart } from '@tabler/icons-vue'
       transform 180ms ease;
 
     &:hover {
-      transform: translateY(-1px);
       color: $sky;
     }
 

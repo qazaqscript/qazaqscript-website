@@ -50,7 +50,6 @@ defineProps<{
   }
 
   &:hover {
-    transform: translateY(-1px);
     border-color: rgb(167 229 251 / 30%);
     background: rgb(167 229 251 / 9%);
     color: #a7e5fb;
