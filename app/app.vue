@@ -77,12 +77,11 @@ onBeforeUnmount(() => clouds?.destroy())
           class="hero-logo"
           src="/images/qazaqscript-snow-leopard.png"
           alt="QazaqScript қар барысының логотипі"
-          width="72"
-          height="72"
+          width="400"
+          height="400"
           fetchpriority="high"
         />
 
-        <p class="eyebrow">Жаңа бағдарламалау тілі</p>
         <h1 id="hero-title">QazaqScript</h1>
         <p class="subtitle">Қазақша ойла. Кодпен жаса.</p>
         <p class="description">
@@ -165,26 +164,12 @@ onBeforeUnmount(() => clouds?.destroy())
 
 .hero-logo {
   display: block;
-  width: 72px;
-  height: 72px;
-  margin-bottom: 19px;
+  width: min(400px, 62vw);
+  height: auto;
+  margin-bottom: 8px;
   object-fit: contain;
   filter: drop-shadow(0 8px 18px rgb(1 4 21 / 45%));
   animation: logo-arrive 700ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
-}
-
-.eyebrow {
-  margin: 0 0 14px;
-  padding: 7px 12px;
-  border: 1px solid rgb(167 229 251 / 32%);
-  border-radius: 999px;
-  background: rgb(1 4 21 / 58%);
-  color: $sky;
-  font-size: 11px;
-  font-weight: 620;
-  letter-spacing: 0.105em;
-  line-height: 1;
-  text-transform: uppercase;
 }
 
 h1 {
@@ -305,13 +290,8 @@ h1 {
   }
 
   .hero-logo {
-    width: 56px;
-    height: 56px;
-    margin-bottom: 11px;
-  }
-
-  .eyebrow {
-    margin-bottom: 9px;
+    width: min(260px, 38svh, 62vw);
+    margin-bottom: 4px;
   }
 
   h1 {
@@ -348,9 +328,7 @@ h1 {
   }
 
   .hero-logo {
-    width: 62px;
-    height: 62px;
-    margin-bottom: 16px;
+    width: min(400px, 62vw);
   }
 
   h1 {
