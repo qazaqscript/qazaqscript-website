@@ -15,6 +15,18 @@ const platforms = [
   { value: 'rpm-linux', label: 'Fedora Linux' },
 ]
 
+const platformSelect = {
+  content: { side: 'top', align: 'end', sideOffset: 9 },
+  variant: 'soft',
+  class: 'justify-center bg-blue-600 text-white hover:bg-blue-500',
+  ui: {
+    content: 'w-48',
+    value: 'sr-only',
+    trailing: 'static p-0',
+    trailingIcon: 'text-current',
+  },
+} as const
+
 const platform = ref(platforms[0]!.value)
 const selectedLabel = computed(() => platforms.find((item) => item.value === platform.value)?.label)
 
@@ -153,15 +165,7 @@ onBeforeUnmount(() => clouds?.destroy())
                 v-model="platform"
                 :items="platforms"
                 :aria-label="selectedLabel + ' платформасын таңдау'"
-                :content="{ side: 'top', align: 'end', sideOffset: 9 }"
-                variant="soft"
-                class="justify-center bg-blue-600 text-white hover:bg-blue-500"
-                :ui="{
-                  content: 'w-48',
-                  value: 'sr-only',
-                  trailing: 'static p-0',
-                  trailingIcon: 'text-current',
-                }"
+                v-bind="platformSelect"
               />
             </UFieldGroup>
             <UButton
