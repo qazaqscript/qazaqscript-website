@@ -12,10 +12,14 @@
     "postinstall": "nuxt prepare"
   },
   "dependencies": {
-    "@fontsource-variable/manrope": "^6.0.0",
-    "@tabler/icons-vue": "^3.64.0",
+    "@fontsource-variable/figtree": "^6.0.1",
+    "@iconify-json/tabler": "^1.2.56",
+    "@nuxt/ui": "^4.13.3",
     "nuxt": "^4.7.1",
     "sass": "^1.109.0",
+    "tailwindcss": "^4.3.5",
+    "three": "^0.134.0",
+    "vanta": "^0.5.24",
     "vue": "^3.5.48",
     "vue-router": "^5.7.7"
   },

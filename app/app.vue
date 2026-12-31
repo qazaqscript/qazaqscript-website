@@ -1,7 +1,4 @@
 <script setup lang="ts">
-import { IconArrowUpRight, IconBook } from '@tabler/icons-vue'
-import { onBeforeUnmount, onMounted, ref } from 'vue'
-
 type VantaEffect = {
   destroy: () => void
   renderer?: { setPixelRatio: (ratio: number) => void }
@@ -13,7 +10,31 @@ type VantaWindow = Window & {
   THREE?: unknown
 }
 
-const platform = ref('windows')
+const platforms = [
+  { value: 'windows', label: 'Windows (x64)' },
+  { value: 'macos', label: 'macOS 10+' },
+  { value: 'deb-linux', label: 'Debian Linux' },
+  { value: 'arch-linux', label: 'Arch Linux' },
+  { value: 'rpm-linux', label: 'Fedora Linux' },
+]
+
+const platform = ref(platforms[0]!.value)
+const selectedLabel = computed(() => platforms.find((item) => item.value === platform.value)?.label)
+const menuOpen = ref(false)
+const links = [
+  {
+    to: 'https://github.com/qazaqscript',
+    icon: 'i-tabler-brand-github',
+    label: 'GitHub-тағы жоба',
+  },
+  {
+    to: 'https://github.com/sponsors/qazaqscript',
+    icon: 'i-tabler-heart',
+    label: 'Жобаны қолдау',
+    text: 'Қолдау көрсету',
+  },
+]
+
 let clouds: VantaEffect | undefined
 
 function loadScript(src: string) {
@@ -57,7 +78,7 @@ onMounted(async () => {
     })
 
     // Keep the decorative background at a lower render resolution to reduce GPU work.
-    clouds.renderer?.setPixelRatio(window.innerWidth < 720 ? 0.20 : 0.40)
+    clouds.renderer?.setPixelRatio(window.innerWidth < 720 ? 0.2 : 0.4)
     clouds.resize?.()
   } catch {
     // Keep the dark gradient background if the external Vanta scripts are unavailable.
@@ -68,44 +89,103 @@ onBeforeUnmount(() => clouds?.destroy())
 </script>
 
 <template>
-  <main id="cloudscape" class="landing">
-    <div class="cloud-tint" aria-hidden="true"></div>
-    <SiteHeader />
+  <UApp
+    ><main id="cloudscape" class="landing">
+      <div class="cloud-tint" aria-hidden="true"></div>
+      <header class="site-header">
+        <ULink class="brand" href="/" aria-label="QazaqScript — басты бет">QazaqScript</ULink>
 
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-content">
-        <img
-          class="hero-logo"
-          src="/images/qazaqscript-snow-leopard.png"
-          alt="QazaqScript қар барысының логотипі"
-          width="400"
-          height="400"
-          fetchpriority="high"
-        />
+        <nav class="navigation" aria-label="Негізгі мәзір">
+          <UButton variant="link">Тіл туралы</UButton>
+          <UButton variant="link">Кітапханалар</UButton>
+          <UButton variant="link">Жүктеп алу</UButton>
+        </nav>
 
-        <h1 id="hero-title">QazaqScript</h1>
-        <p class="description">
-          Қазақша кілтсөздер мен таныс синтаксисті біріктіретін жаңа бағдарламалау тілі, QazaqScript
-          статикалық типтеуді, өз орындау ортасын және қазақтілді кітапханалар экожүйесін
-          қалыптастыруды көздейді
-        </p>
-
-        <div class="actions">
-          <PlatformSelectButton v-model="platform" />
-          <button class="docs-button" type="button">
-            <IconBook :size="17" :stroke="1.8" aria-hidden="true" color="#fcfbfc" />
-            Құжаттаманы оқу
-            <IconArrowUpRight :size="16" :stroke="1.8" aria-hidden="true" color="#fcfbfc" />
-          </button>
+        <div class="header-actions">
+          <UButton
+            v-for="link in links"
+            :key="link.to"
+            :to="link.to"
+            target="_blank"
+            rel="noreferrer"
+            :aria-label="link.label"
+            :label="link.text"
+            :icon="link.icon"
+            variant="ghost"
+            class="icon-link"
+            :class="{ 'icon-link--with-text': link.text }"
+          />
         </div>
+      </header>
 
-        <p class="availability">Қазақша код жазудың жаңа кезеңі осында басталады</p>
-      </div>
-    </section>
-  </main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-content">
+          <img
+            class="hero-logo"
+            src="/images/qazaqscript-snow-leopard.png"
+            alt="QazaqScript қар барысының логотипі"
+            width="400"
+            height="400"
+            fetchpriority="high"
+          />
+
+          <h1 id="hero-title">QazaqScript</h1>
+          <p class="description">
+            Қазақша кілтсөздер мен таныс синтаксисті біріктіретін жаңа бағдарламалау тілі,
+            QazaqScript статикалық типтеуді, өз орындау ортасын және қазақтілді кітапханалар
+            экожүйесін қалыптастыруды көздейді
+          </p>
+
+          <div class="actions">
+            <div class="download-control">
+              <UButton
+                disabled
+                variant="ghost"
+                class="download-button disabled:opacity-100"
+                icon="i-tabler-download"
+                :label="selectedLabel + ' • Әзірленуде'"
+              />
+              <USelect
+                v-model="platform"
+                v-model:open="menuOpen"
+                :items="platforms"
+                :aria-label="selectedLabel + ' платформасын таңдау'"
+                :content="{ side: 'top', align: 'end', sideOffset: 9 }"
+                variant="none"
+                class="platform-toggle"
+                :ui="{
+                  content: 'platform-menu',
+                  item: 'menu-item',
+                  value: 'sr-only',
+                  trailing: 'static p-0',
+                }"
+              >
+                <template #trailing
+                  ><UIcon
+                    name="i-tabler-chevron-down"
+                    class="chevron"
+                    :class="{ 'chevron--open': menuOpen }"
+                /></template>
+              </USelect>
+            </div>
+            <UButton
+              disabled
+              variant="ghost"
+              class="docs-button disabled:opacity-100"
+              icon="i-tabler-book"
+              trailing-icon="i-tabler-arrow-up-right"
+              label="Құжаттама әзірленуде"
+            />
+          </div>
+
+          <p class="availability">Қазақша код жазудың жаңа кезеңі осында басталады</p>
+        </div>
+      </section>
+    </main></UApp
+  >
 </template>
 
-<style lang="scss">
+<style lang="scss" scoped>
 @use './assets/scss/tokens' as *;
 
 @font-face {
@@ -114,6 +194,205 @@ onBeforeUnmount(() => clouds?.destroy())
   font-style: normal;
   font-weight: 400;
   font-display: swap;
+}
+
+.site-header {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  width: min(1120px, calc(100% - 64px));
+  height: 64px;
+  margin-inline: auto;
+  border-bottom: 1px solid rgb(167 229 251 / 15%);
+}
+
+.brand {
+  width: fit-content;
+  color: $paper;
+  font-family: 'Nauryz Red Keds', 'Figtree Variable', sans-serif;
+  font-size: 23px;
+  line-height: 1;
+  text-decoration: none;
+  transition:
+    color 180ms ease,
+    transform 180ms ease;
+
+  &:hover {
+    transform: translateY(-1px);
+    color: $sky;
+  }
+
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+.navigation,
+.header-actions {
+  display: flex;
+  align-items: center;
+}
+
+.navigation {
+  gap: clamp(18px, 3vw, 40px);
+
+  button {
+    padding: 8px 0;
+    border: 0;
+    background: transparent;
+    color: rgb(252 251 252 / 79%);
+    font-size: 12px;
+    cursor: pointer;
+    transition:
+      color 180ms ease,
+      transform 180ms ease;
+
+    &:hover {
+      color: $sky;
+    }
+
+    &:active {
+      transform: translateY(1px) scale(0.97);
+    }
+  }
+}
+
+.header-actions {
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+@media (max-width: 700px) {
+  .site-header {
+    grid-template-columns: 1fr auto;
+    width: calc(100% - 36px);
+    height: 58px;
+  }
+
+  .brand {
+    font-size: 20px;
+  }
+
+  .navigation {
+    display: none;
+  }
+
+  .header-actions {
+    gap: 3px;
+  }
+}
+
+.icon-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-width: 40px;
+  height: 38px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  border-color: rgb(252 251 252 / 42%);
+  color: #fcfbfc;
+  text-decoration: none;
+  transition:
+    color 180ms ease,
+    border-color 180ms ease,
+    background 180ms ease,
+    transform 180ms ease;
+
+  :deep(.iconify) {
+    width: 17px;
+    height: 17px;
+    flex: none;
+  }
+
+  &:hover {
+    border-color: rgb(167 229 251 / 30%);
+    background: rgb(167 229 251 / 9%);
+    color: #a7e5fb;
+  }
+
+  &:active {
+    transform: translateY(1px) scale(0.97);
+  }
+
+  &--with-text {
+    height: 36px;
+    padding-inline: 13px;
+    border-color: rgb(167 229 251 / 24%);
+    color: #a7e5fb;
+    font-size: 12px;
+  }
+}
+.download-control {
+  display: inline-flex;
+  min-height: 54px;
+  align-items: center;
+  padding: 5px;
+  border: 1px solid rgb(167 229 251 / 78%);
+  border-radius: 12px;
+  background: $sky;
+  transition:
+    background 180ms ease,
+    transform 180ms ease;
+
+  &:hover {
+    background: #bcecfb;
+  }
+
+  &:active {
+    transform: translateY(1px) scale(0.985);
+  }
+}
+
+.download-button,
+.platform-toggle {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: $ink;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+  transition:
+    background 160ms ease,
+    transform 160ms ease;
+
+  &:hover {
+    background: rgb(252 251 252 / 34%);
+  }
+
+  &:active {
+    transform: scale(0.96);
+    background: rgb(252 251 252 / 50%);
+  }
+}
+
+.download-button {
+  white-space: nowrap;
+}
+
+.platform-toggle {
+  width: 42px;
+  padding: 0;
+}
+
+.chevron {
+  flex: none;
+  transition: transform 180ms ease;
+
+  &--open {
+    transform: rotate(180deg);
+  }
 }
 
 .landing {
@@ -206,7 +485,7 @@ h1 {
   width: max-content;
   margin: 0;
   color: $paper;
-  font-family: 'Nauryz Red Keds', 'Manrope Variable', sans-serif;
+  font-family: 'Nauryz Red Keds', 'Figtree Variable', sans-serif;
   font-size: clamp(58px, 8.5vw, 90px);
   font-weight: 400;
   letter-spacing: 0;
@@ -256,13 +535,13 @@ h1 {
     background 180ms ease,
     transform 180ms ease;
 
-  &:hover {
+  &:enabled:hover {
     color: $deep;
     border-color: $sky;
     background: $paper;
 
-    svg {
-      stroke: $deep !important;
+    :deep(.iconify) {
+      color: $deep;
     }
   }
 
@@ -271,8 +550,8 @@ h1 {
     background: $sky;
   }
 
-  svg {
-    color: $indigo;
+  :deep(.iconify) {
+    color: inherit;
   }
 }
 
@@ -369,6 +648,9 @@ h1 {
     flex-direction: column;
   }
 
+  .download-control {
+    justify-content: space-between;
+  }
   .download-control,
   .docs-button {
     width: 100%;

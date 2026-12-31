@@ -1,8 +1,9 @@
 @use 'tokens';
 
 :root {
-  color-scheme: dark;
-  font-family: 'Manrope Variable', Manrope, sans-serif;
+  color-scheme: light;
+  --ui-radius: 0.25rem;
+  font-family: 'Figtree Variable', sans-serif;
   font-size: 16px;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -27,7 +28,7 @@ body,
 
 html,
 body {
-  overflow: hidden;
+  overflow-x: hidden;
 }
 
 body {
@@ -37,7 +38,7 @@ body {
 
 button,
 select {
-  font: inherit;
+  font-family: inherit;
 }
 
 button,
@@ -67,4 +68,45 @@ select:focus-visible {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+.platform-menu {
+  width: 190px;
+  padding: 6px;
+  border: 1px solid rgb(167 229 251 / 28%);
+  border-radius: 12px;
+  background: #010415f5;
+  box-shadow: 0 20px 55px rgb(0 0 0 / 48%);
+  backdrop-filter: blur(14px);
+}
+
+.menu-item {
+  display: flex;
+  width: 100%;
+  min-height: 42px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: $paper;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+  transition: background 160ms ease;
+
+  &:hover,
+  &[data-state='checked'],
+  &[data-highlighted] {
+    background: rgb(167 229 251 / 11%);
+  }
+
+  &:active {
+    background: rgb(167 229 251 / 19%);
+  }
+}
+
+.menu-item .iconify {
+  color: $sky;
 }

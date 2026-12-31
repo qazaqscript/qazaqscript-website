@@ -2,7 +2,9 @@
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
-  css: ['@fontsource-variable/manrope', '~/assets/scss/main.scss'],
+  modules: ['@nuxt/ui'],
+  ui: { fonts: false, colorMode: false },
+  css: ['~/assets/ui.css', '@fontsource-variable/figtree', '~/assets/scss/main.scss'],
   app: {
     head: {
       htmlAttrs: { lang: 'kk' },
