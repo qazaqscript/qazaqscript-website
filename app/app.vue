@@ -96,26 +96,13 @@ onBeforeUnmount(() => clouds?.destroy())
 
         <nav class="navigation" aria-label="Негізгі мәзір">
           <UButton
+            v-for="label in ['Тіл туралы', 'Кітапханалар', 'Жүктеп алу']"
+            :key="label"
+            :label="label"
             variant="link"
             color="neutral"
-            size="sm"
-            class="px-0 text-white/80 hover:text-sky-200"
-            >Тіл туралы</UButton
-          >
-          <UButton
-            variant="link"
-            color="neutral"
-            size="sm"
-            class="px-0 text-white/80 hover:text-sky-200"
-            >Кітапханалар</UButton
-          >
-          <UButton
-            variant="link"
-            color="neutral"
-            size="sm"
-            class="px-0 text-white/80 hover:text-sky-200"
-            >Жүктеп алу</UButton
-          >
+            class="text-white/85 hover:text-white"
+          />
         </nav>
 
         <div class="header-actions">
@@ -130,8 +117,7 @@ onBeforeUnmount(() => clouds?.destroy())
             :icon="link.icon"
             color="neutral"
             variant="outline"
-            size="sm"
-            class="bg-transparent text-white ring-white/40 hover:bg-white/10"
+            class="bg-white/5 text-white ring-white/30 hover:bg-white/15"
           />
         </div>
       </header>
@@ -155,11 +141,11 @@ onBeforeUnmount(() => clouds?.destroy())
           </p>
 
           <div class="actions">
-            <UFieldGroup size="xl" class="max-sm:w-full">
+            <UFieldGroup size="lg" class="max-sm:w-full">
               <UButton
                 disabled
                 variant="solid"
-                class="min-h-[54px] justify-center bg-sky-200 text-slate-950 disabled:bg-sky-200 disabled:opacity-100 max-sm:flex-1"
+                class="justify-center disabled:opacity-100 max-sm:flex-1"
                 icon="i-tabler-download"
                 :label="selectedLabel + ' • Әзірленуде'"
               />
@@ -168,8 +154,8 @@ onBeforeUnmount(() => clouds?.destroy())
                 :items="platforms"
                 :aria-label="selectedLabel + ' платформасын таңдау'"
                 :content="{ side: 'top', align: 'end', sideOffset: 9 }"
-                variant="ghost"
-                class="min-h-[54px] w-12 justify-center bg-sky-200 text-slate-950 hover:bg-sky-100"
+                variant="soft"
+                class="justify-center bg-blue-600 text-white hover:bg-blue-500"
                 :ui="{
                   content: 'w-48',
                   value: 'sr-only',
@@ -182,8 +168,7 @@ onBeforeUnmount(() => clouds?.destroy())
               disabled
               variant="outline"
               color="neutral"
-              size="xl"
-              class="min-h-[54px] justify-center bg-slate-950 text-white ring-white/40 disabled:bg-slate-950 disabled:opacity-100 max-sm:w-full"
+              class="justify-center bg-white/5 text-white ring-white/40 disabled:bg-white/5 disabled:opacity-100 max-sm:w-full"
               icon="i-tabler-book"
               trailing-icon="i-tabler-arrow-up-right"
               label="Құжаттама әзірленуде"
@@ -254,7 +239,7 @@ h1 {
 }
 
 .navigation {
-  gap: clamp(18px, 3vw, 40px);
+  gap: clamp(0px, 1vw, 16px);
 }
 
 .header-actions {
@@ -262,7 +247,7 @@ h1 {
   gap: 8px;
 }
 
-@media (max-width: 700px) {
+@media (max-width: 880px) {
   .site-header {
     grid-template-columns: 1fr auto;
     width: calc(100% - 36px);
@@ -278,7 +263,10 @@ h1 {
   }
 
   .header-actions {
-    gap: 3px;
+    :deep([data-slot='label']) {
+      display: none;
+    }
+    gap: 4px;
   }
 }
 

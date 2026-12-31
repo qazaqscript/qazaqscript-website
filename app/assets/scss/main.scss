@@ -36,24 +36,6 @@ body {
   color: tokens.$paper;
 }
 
-button,
-select {
-  font-family: inherit;
-}
-
-button,
-a,
-select {
-  -webkit-tap-highlight-color: transparent;
-}
-
-button:focus-visible,
-a:focus-visible,
-select:focus-visible {
-  outline: 2px solid tokens.$sky;
-  outline-offset: 4px;
-}
-
 ::selection {
   background: tokens.$sky;
   color: tokens.$ink;
