@@ -1,12 +1,9 @@
 <script setup lang="ts">
-type VantaEffect = {
-  destroy: () => void
-  renderer?: { setPixelRatio: (ratio: number) => void }
-  resize?: () => void
-}
+import threeUrl from 'three/build/three.min.js?url'
+import cloudsUrl from 'vanta/dist/vanta.clouds.min.js?url'
 
 type VantaWindow = Window & {
-  VANTA?: { CLOUDS: (options: Record<string, unknown>) => VantaEffect }
+  VANTA?: { CLOUDS: (options: Record<string, unknown>) => { destroy: () => void } }
   THREE?: unknown
 }
 
@@ -35,7 +32,8 @@ const links = [
   },
 ]
 
-let clouds: VantaEffect | undefined
+let clouds: { destroy: () => void } | undefined
+const cloudscape = ref<HTMLElement>()
 
 function loadScript(src: string) {
   return new Promise<void>((resolve, reject) => {
@@ -52,12 +50,16 @@ onMounted(async () => {
 
   const browser = window as VantaWindow
   try {
-    await loadScript('https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js')
-    await loadScript('https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.clouds.min.js')
-    if (!browser.VANTA?.CLOUDS) return
+    if (!browser.THREE) await loadScript(threeUrl)
+    if (!browser.VANTA?.CLOUDS) await loadScript(cloudsUrl)
+    if (!browser.VANTA?.CLOUDS || !cloudscape.value) return
+
+    // Vanta divides devicePixelRatio by scale on every resize.
+    const ratio = window.devicePixelRatio || 1
+    const scale = Math.max(3, ratio * Math.max(2.5, Math.sqrt((innerWidth * innerHeight) / 300000)))
 
     clouds = browser.VANTA.CLOUDS({
-      el: '#cloudscape',
+      el: cloudscape.value,
       THREE: browser.THREE,
       mouseControls: false,
       touchControls: false,
@@ -72,16 +74,12 @@ onMounted(async () => {
       sunColor: 0x52739a,
       sunGlareColor: 0xa7e5fb,
       sunlightColor: 0x7296bb,
-      speed: 0.5,
-      scale: 8,
-      scaleMobile: 7,
+      speed: 0.45,
+      scale,
+      scaleMobile: Math.max(scale, ratio * 4),
     })
-
-    // Keep the decorative background at a lower render resolution to reduce GPU work.
-    clouds.renderer?.setPixelRatio(window.innerWidth < 720 ? 0.2 : 0.4)
-    clouds.resize?.()
   } catch {
-    // Keep the dark gradient background if the external Vanta scripts are unavailable.
+    // Keep the dark gradient background if the local Vanta scripts are unavailable.
   }
 })
 
@@ -90,7 +88,8 @@ onBeforeUnmount(() => clouds?.destroy())
 
 <template>
   <UApp
-    ><main id="cloudscape" class="landing">
+    ><main class="landing">
+      <div ref="cloudscape" class="cloudscape" aria-hidden="true"></div>
       <div class="cloud-tint" aria-hidden="true"></div>
       <header class="site-header">
         <ULink class="brand" href="/" aria-label="QazaqScript — басты бет">QazaqScript</ULink>
@@ -407,6 +406,11 @@ onBeforeUnmount(() => clouds?.destroy())
     linear-gradient(135deg, $deep 0%, $ink 62%, #080e2b 100%);
 }
 
+.cloudscape {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
 .cloud-tint {
   position: absolute;
   z-index: 0;
