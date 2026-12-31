@@ -18,7 +18,7 @@ const platforms = [
 const platformSelect = {
   content: { side: 'top', align: 'end', sideOffset: 9 },
   variant: 'soft',
-  class: 'justify-center bg-blue-600 text-white hover:bg-blue-500',
+  class: 'pe-3 bg-blue-600 text-white hover:bg-blue-500',
   ui: {
     content: 'w-48',
     value: 'sr-only',
@@ -155,7 +155,7 @@ onBeforeUnmount(() => clouds?.destroy())
           </p>
 
           <div class="actions">
-            <UFieldGroup size="lg" class="max-sm:w-full">
+            <UFieldGroup class="max-sm:w-full">
               <UButton
                 disabled
                 variant="solid"
@@ -213,17 +213,15 @@ onBeforeUnmount(() => clouds?.destroy())
 
 .brand,
 h1 {
-  font-family: 'Nauryz Red Keds', 'Figtree Variable', sans-serif;
+  font-family: 'Nauryz Red Keds', 'Manrope Variable', sans-serif;
   font-weight: 400;
 }
 .brand {
   display: inline-block;
-  width: fit-content;
   color: $paper;
 
-  font-size: 28px;
+  font-size: 22px;
   line-height: 1;
-  text-decoration: none;
   transition:
     color 180ms ease,
     transform 180ms ease;
@@ -261,7 +259,7 @@ h1 {
   }
 
   .brand {
-    font-size: 22px;
+    font-size: 18px;
   }
 
   .navigation {
@@ -374,7 +372,6 @@ h1 {
   color: $paper;
 
   font-size: clamp(58px, 8.5vw, 90px);
-  font-weight: 400;
   letter-spacing: 0;
   line-height: 1.02;
   -webkit-text-stroke: 13px $deep;

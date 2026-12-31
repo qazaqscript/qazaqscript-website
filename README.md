@@ -48,7 +48,7 @@ public/
 
 ## Шрифты, иконки и фон
 
-- Figtree подключён локально через `@fontsource-variable/figtree`, базовый размер текста — 16 px
+- Manrope подключён локально через `@fontsource-variable/manrope`, базовый размер текста — 16 px
 - Для названия QazaqScript используется `public/fonts/nauryz-red-keds.ttf`
 - Иконки подключаются из `@iconify-json/tabler`
 - Оригинальный эффект Vanta CLOUDS загружается при открытии страницы из локальной сборки; скорость — `0.45`

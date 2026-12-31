@@ -2,8 +2,8 @@
 
 :root {
   color-scheme: light;
-  --ui-radius: 0.25rem;
-  font-family: 'Figtree Variable', sans-serif;
+  --ui-radius: 0;
+  font-family: var(--font-sans);
   font-size: 16px;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
