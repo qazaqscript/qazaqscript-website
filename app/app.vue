@@ -17,7 +17,7 @@ const platforms = [
 
 const platform = ref(platforms[0]!.value)
 const selectedLabel = computed(() => platforms.find((item) => item.value === platform.value)?.label)
-const menuOpen = ref(false)
+
 const links = [
   {
     to: 'https://github.com/qazaqscript',
@@ -95,9 +95,27 @@ onBeforeUnmount(() => clouds?.destroy())
         <ULink class="brand" href="/" aria-label="QazaqScript — басты бет">QazaqScript</ULink>
 
         <nav class="navigation" aria-label="Негізгі мәзір">
-          <UButton variant="link">Тіл туралы</UButton>
-          <UButton variant="link">Кітапханалар</UButton>
-          <UButton variant="link">Жүктеп алу</UButton>
+          <UButton
+            variant="link"
+            color="neutral"
+            size="sm"
+            class="px-0 text-white/80 hover:text-sky-200"
+            >Тіл туралы</UButton
+          >
+          <UButton
+            variant="link"
+            color="neutral"
+            size="sm"
+            class="px-0 text-white/80 hover:text-sky-200"
+            >Кітапханалар</UButton
+          >
+          <UButton
+            variant="link"
+            color="neutral"
+            size="sm"
+            class="px-0 text-white/80 hover:text-sky-200"
+            >Жүктеп алу</UButton
+          >
         </nav>
 
         <div class="header-actions">
@@ -110,9 +128,10 @@ onBeforeUnmount(() => clouds?.destroy())
             :aria-label="link.label"
             :label="link.text"
             :icon="link.icon"
-            variant="ghost"
-            class="icon-link"
-            :class="{ 'icon-link--with-text': link.text }"
+            color="neutral"
+            variant="outline"
+            size="sm"
+            class="bg-transparent text-white ring-white/40 hover:bg-white/10"
           />
         </div>
       </header>
@@ -136,41 +155,35 @@ onBeforeUnmount(() => clouds?.destroy())
           </p>
 
           <div class="actions">
-            <div class="download-control">
+            <UFieldGroup size="xl" class="max-sm:w-full">
               <UButton
                 disabled
-                variant="ghost"
-                class="download-button disabled:opacity-100"
+                variant="solid"
+                class="min-h-[54px] justify-center bg-sky-200 text-slate-950 disabled:bg-sky-200 disabled:opacity-100 max-sm:flex-1"
                 icon="i-tabler-download"
                 :label="selectedLabel + ' • Әзірленуде'"
               />
               <USelect
                 v-model="platform"
-                v-model:open="menuOpen"
                 :items="platforms"
                 :aria-label="selectedLabel + ' платформасын таңдау'"
                 :content="{ side: 'top', align: 'end', sideOffset: 9 }"
-                variant="none"
-                class="platform-toggle"
+                variant="ghost"
+                class="min-h-[54px] w-12 justify-center bg-sky-200 text-slate-950 hover:bg-sky-100"
                 :ui="{
-                  content: 'platform-menu',
-                  item: 'menu-item',
+                  content: 'w-48',
                   value: 'sr-only',
                   trailing: 'static p-0',
+                  trailingIcon: 'text-current',
                 }"
-              >
-                <template #trailing
-                  ><UIcon
-                    name="i-tabler-chevron-down"
-                    class="chevron"
-                    :class="{ 'chevron--open': menuOpen }"
-                /></template>
-              </USelect>
-            </div>
+              />
+            </UFieldGroup>
             <UButton
               disabled
-              variant="ghost"
-              class="docs-button disabled:opacity-100"
+              variant="outline"
+              color="neutral"
+              size="xl"
+              class="min-h-[54px] justify-center bg-slate-950 text-white ring-white/40 disabled:bg-slate-950 disabled:opacity-100 max-sm:w-full"
               icon="i-tabler-book"
               trailing-icon="i-tabler-arrow-up-right"
               label="Құжаттама әзірленуде"
@@ -207,11 +220,17 @@ onBeforeUnmount(() => clouds?.destroy())
   border-bottom: 1px solid rgb(167 229 251 / 15%);
 }
 
+.brand,
+h1 {
+  font-family: 'Nauryz Red Keds', 'Figtree Variable', sans-serif;
+  font-weight: 400;
+}
 .brand {
+  display: inline-block;
   width: fit-content;
   color: $paper;
-  font-family: 'Nauryz Red Keds', 'Figtree Variable', sans-serif;
-  font-size: 23px;
+
+  font-size: 28px;
   line-height: 1;
   text-decoration: none;
   transition:
@@ -236,26 +255,6 @@ onBeforeUnmount(() => clouds?.destroy())
 
 .navigation {
   gap: clamp(18px, 3vw, 40px);
-
-  button {
-    padding: 8px 0;
-    border: 0;
-    background: transparent;
-    color: rgb(252 251 252 / 79%);
-    font-size: 12px;
-    cursor: pointer;
-    transition:
-      color 180ms ease,
-      transform 180ms ease;
-
-    &:hover {
-      color: $sky;
-    }
-
-    &:active {
-      transform: translateY(1px) scale(0.97);
-    }
-  }
 }
 
 .header-actions {
@@ -271,7 +270,7 @@ onBeforeUnmount(() => clouds?.destroy())
   }
 
   .brand {
-    font-size: 20px;
+    font-size: 22px;
   }
 
   .navigation {
@@ -280,117 +279,6 @@ onBeforeUnmount(() => clouds?.destroy())
 
   .header-actions {
     gap: 3px;
-  }
-}
-
-.icon-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  min-width: 40px;
-  height: 38px;
-  padding: 0 10px;
-  border: 1px solid transparent;
-  border-radius: 8px;
-  border-color: rgb(252 251 252 / 42%);
-  color: #fcfbfc;
-  text-decoration: none;
-  transition:
-    color 180ms ease,
-    border-color 180ms ease,
-    background 180ms ease,
-    transform 180ms ease;
-
-  :deep(.iconify) {
-    width: 17px;
-    height: 17px;
-    flex: none;
-  }
-
-  &:hover {
-    border-color: rgb(167 229 251 / 30%);
-    background: rgb(167 229 251 / 9%);
-    color: #a7e5fb;
-  }
-
-  &:active {
-    transform: translateY(1px) scale(0.97);
-  }
-
-  &--with-text {
-    height: 36px;
-    padding-inline: 13px;
-    border-color: rgb(167 229 251 / 24%);
-    color: #a7e5fb;
-    font-size: 12px;
-  }
-}
-.download-control {
-  display: inline-flex;
-  min-height: 54px;
-  align-items: center;
-  padding: 5px;
-  border: 1px solid rgb(167 229 251 / 78%);
-  border-radius: 12px;
-  background: $sky;
-  transition:
-    background 180ms ease,
-    transform 180ms ease;
-
-  &:hover {
-    background: #bcecfb;
-  }
-
-  &:active {
-    transform: translateY(1px) scale(0.985);
-  }
-}
-
-.download-button,
-.platform-toggle {
-  display: inline-flex;
-  min-height: 42px;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  padding: 0 12px;
-  border: 0;
-  border-radius: 8px;
-  background: transparent;
-  color: $ink;
-  font-size: 13px;
-  font-weight: 650;
-  cursor: pointer;
-  transition:
-    background 160ms ease,
-    transform 160ms ease;
-
-  &:hover {
-    background: rgb(252 251 252 / 34%);
-  }
-
-  &:active {
-    transform: scale(0.96);
-    background: rgb(252 251 252 / 50%);
-  }
-}
-
-.download-button {
-  white-space: nowrap;
-}
-
-.platform-toggle {
-  width: 42px;
-  padding: 0;
-}
-
-.chevron {
-  flex: none;
-  transition: transform 180ms ease;
-
-  &--open {
-    transform: rotate(180deg);
   }
 }
 
@@ -417,6 +305,7 @@ onBeforeUnmount(() => clouds?.destroy())
   inset: 0;
   pointer-events: none;
   background:
+    linear-gradient(rgb(235 244 255 / 7%), rgb(235 244 255 / 7%)),
     radial-gradient(
       ellipse at 50% 40%,
       rgb(2 3 18 / 8%) 0%,
@@ -489,7 +378,7 @@ h1 {
   width: max-content;
   margin: 0;
   color: $paper;
-  font-family: 'Nauryz Red Keds', 'Figtree Variable', sans-serif;
+
   font-size: clamp(58px, 8.5vw, 90px);
   font-weight: 400;
   letter-spacing: 0;
@@ -518,45 +407,6 @@ h1 {
   justify-content: center;
   gap: 11px;
   margin-top: 25px;
-}
-
-.docs-button {
-  display: inline-flex;
-  min-height: 54px;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  padding: 0 17px;
-  border: 1px solid rgb(252 251 252 / 42%);
-  border-radius: 12px;
-  background: $deep;
-  color: $paper;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  transition:
-    border-color 180ms ease,
-    background 180ms ease,
-    transform 180ms ease;
-
-  &:enabled:hover {
-    color: $deep;
-    border-color: $sky;
-    background: $paper;
-
-    :deep(.iconify) {
-      color: $deep;
-    }
-  }
-
-  &:active {
-    transform: translateY(1px) scale(0.97);
-    background: $sky;
-  }
-
-  :deep(.iconify) {
-    color: inherit;
-  }
 }
 
 .availability {
@@ -616,11 +466,6 @@ h1 {
     margin-top: 16px;
   }
 
-  .download-control,
-  .docs-button {
-    min-height: 54px;
-  }
-
   .availability {
     margin-top: 9px;
   }
@@ -650,18 +495,6 @@ h1 {
   .actions {
     width: min(100%, 380px);
     flex-direction: column;
-  }
-
-  .download-control {
-    justify-content: space-between;
-  }
-  .download-control,
-  .docs-button {
-    width: 100%;
-  }
-
-  .docs-button {
-    min-height: 54px;
   }
 }
 
