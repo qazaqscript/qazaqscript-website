@@ -104,7 +104,9 @@ onBeforeUnmount(() => clouds?.destroy())
       <div ref="cloudscape" class="cloudscape" aria-hidden="true"></div>
       <div class="cloud-tint" aria-hidden="true"></div>
       <header class="site-header">
-        <ULink class="brand" href="/" aria-label="QazaqScript — басты бет">QazaqScript</ULink>
+        <ULink raw class="justify-self-start" to="/" aria-label="QazaqScript — басты бет">
+          <span class="brand">QazaqScript</span>
+        </ULink>
 
         <nav class="navigation" aria-label="Негізгі мәзір">
           <UButton
