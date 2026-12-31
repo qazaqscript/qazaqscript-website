@@ -67,8 +67,8 @@ onMounted(async () => {
     if (!browser.VANTA?.CLOUDS || !cloudscape.value) return
 
     // Vanta divides devicePixelRatio by scale on every resize.
-    const ratio = window.devicePixelRatio || 1
-    const scale = Math.max(3, ratio * Math.max(2.5, Math.sqrt((innerWidth * innerHeight) / 300000)))
+    const ratio = window.devicePixelRatio || 0.7
+    const scale = Math.max(8, ratio * Math.max(2.5, Math.sqrt((innerWidth * innerHeight) / 300000)))
 
     clouds = browser.VANTA.CLOUDS({
       el: cloudscape.value,
